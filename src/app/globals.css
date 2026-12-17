@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --aui-bg: #f8fafc;
+  --aui-surface: #ffffff;
+  --aui-surface-muted: #f1f5f9;
+  --aui-text: #0f172a;
+  --aui-muted: #64748b;
+  --aui-border: #e2e8f0;
+  --aui-accent: #0f766e;
+  --aui-accent-soft: #ccfbf1;
+  --aui-accent-contrast: #ffffff;
+  --aui-warning: #b45309;
+  --aui-warning-soft: #fffbeb;
+  --aui-danger: #b91c1c;
+  --aui-danger-soft: #fef2f2;
+  --aui-font-scale: 1;
+  --aui-font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --aui-radius: 0.75rem;
+  --aui-gap: 1rem;
+  --aui-pad: 1rem;
+  --aui-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+[data-aui-theme="warm"] {
+  --aui-bg: #fffbeb;
+  --aui-surface: #ffffff;
+  --aui-surface-muted: #fef3c7;
+  --aui-text: #431407;
+  --aui-muted: #92400e;
+  --aui-border: #fde68a;
+  --aui-accent: #c2410c;
+  --aui-accent-soft: #ffedd5;
+  --aui-accent-contrast: #ffffff;
+  --aui-warning: #9a3412;
+  --aui-warning-soft: #ffedd5;
+  --aui-danger: #be123c;
+  --aui-danger-soft: #ffe4e6;
+}
+
+[data-aui-theme="dark"] {
+  --aui-bg: #080f1d;
+  --aui-surface: #111c2e;
+  --aui-surface-muted: #17243a;
+  --aui-text: #e2e8f0;
+  --aui-muted: #94a3b8;
+  --aui-border: #24334a;
+  --aui-accent: #2dd4bf;
+  --aui-accent-soft: #134e4a;
+  --aui-accent-contrast: #042f2e;
+  --aui-warning: #fbbf24;
+  --aui-warning-soft: #2f2610;
+  --aui-danger: #f87171;
+  --aui-danger-soft: #3a1414;
+  --aui-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+[data-aui-theme="high-contrast"] {
+  --aui-bg: #ffffff;
+  --aui-surface: #ffffff;
+  --aui-surface-muted: #fef9c3;
+  --aui-text: #000000;
+  --aui-muted: #1f2937;
+  --aui-border: #000000;
+  --aui-accent: #000000;
+  --aui-accent-soft: #fef08a;
+  --aui-accent-contrast: #ffffff;
+  --aui-warning: #78350f;
+  --aui-warning-soft: #fef9c3;
+  --aui-danger: #7f1d1d;
+  --aui-danger-soft: #fee2e2;
+  --aui-shadow: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+::selection {
+  background: #99f6e4;
+  color: #042f2e;
+}
+
+@layer utilities {
+  .aui-root {
+    background: var(--aui-bg);
+    color: var(--aui-text);
+    font-family: var(--aui-font-family);
+    font-size: calc(1rem * var(--aui-font-scale));
+    line-height: 1.55;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  .aui-surface {
+    background: var(--aui-surface);
+    color: var(--aui-text);
+  }
+
+  .aui-surface-muted {
+    background: var(--aui-surface-muted);
+  }
+
+  .aui-border {
+    border-color: var(--aui-border);
+  }
+
+  .aui-text {
+    color: var(--aui-text);
+  }
+
+  .aui-muted {
+    color: var(--aui-muted);
+  }
+
+  .aui-accent {
+    color: var(--aui-accent);
+  }
+
+  .aui-warning {
+    color: var(--aui-warning);
+  }
+
+  .aui-warning-box {
+    background: var(--aui-warning-soft);
+    color: var(--aui-warning);
+  }
+
+  .aui-quote {
+    background: var(--aui-surface-muted);
+    color: var(--aui-text);
+  }
+
+  .aui-danger {
+    color: var(--aui-danger);
+  }
+
+  .aui-danger-box {
+    background: var(--aui-danger-soft);
+    color: var(--aui-danger);
+  }
+
+  .aui-bg-accent {
+    background: var(--aui-accent);
+    color: var(--aui-accent-contrast);
+  }
+
+  .aui-bg-accent-soft {
+    background: var(--aui-accent-soft);
+    color: var(--aui-text);
+  }
+
+  .aui-card {
+    background: var(--aui-surface);
+    border: 1px solid var(--aui-border);
+    border-radius: var(--aui-radius);
+    box-shadow: var(--aui-shadow);
+  }
+
+  .aui-gap {
+    gap: var(--aui-gap);
+  }
+
+  .aui-pad {
+    padding: var(--aui-pad);
+  }
+
+  .aui-radius {
+    border-radius: var(--aui-radius);
+  }
+
+  .aui-text-xs {
+    font-size: calc(0.75rem * var(--aui-font-scale));
+  }
+
+  .aui-text-sm {
+    font-size: calc(0.875rem * var(--aui-font-scale));
+  }
+
+  .aui-text-base {
+    font-size: calc(1rem * var(--aui-font-scale));
+  }
+
+  .aui-text-lg {
+    font-size: calc(1.125rem * var(--aui-font-scale));
+  }
+
+  .aui-text-xl {
+    font-size: calc(1.25rem * var(--aui-font-scale));
+  }
+
+  .aui-text-2xl {
+    font-size: calc(1.5rem * var(--aui-font-scale));
+  }
+
+  .aui-text-3xl {
+    font-size: calc(1.875rem * var(--aui-font-scale));
+  }
+
+  .aui-nav-text {
+    font-size: calc(0.8rem * var(--aui-font-scale));
+  }
+
+  .aui-nav-caption {
+    font-size: calc(0.62rem * var(--aui-font-scale));
+  }
+
+  .aui-focus:focus-visible {
+    outline: 3px solid var(--aui-accent);
+    outline-offset: 2px;
+  }
+
+  .aui-transition {
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease,
+      border-radius 300ms ease, gap 300ms ease, padding 300ms ease;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 500ms ease both;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-slide-up-delay {
+    animation: slide-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  .animate-slide-up-delay-2 {
+    animation: slide-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(to right, rgb(148 163 184 / 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Custom scrollbar for dataset tables */
+.aui-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.aui-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.aui-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

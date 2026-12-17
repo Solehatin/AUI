@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Participant {
+  id                String   @id @default(cuid())
+  code              String   @unique
+  consent           Boolean  @default(false)
+  ageGroup          String
+  gender            String
+  education         String
+  income            String
+  digitalExperience String
+  userStatus        String
+  createdAt         DateTime @default(now())
+
+  preferences PreferenceResponse?
+  sessions    Session[]
+  feedbacks   Feedback[]
+}
+
+model PreferenceResponse {
+  id              String      @id @default(cuid())
+  participantId   String      @unique
+  participant     Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  layoutRating    Int
+  fontRating      Int
+  colorRating     Int
+  navRating       Int
+  preferredLayout String
+  preferredFont   String
+  preferredColor  String
+  preferredNav    String
+  prototypeRatings String
+  createdAt       DateTime    @default(now())
+}
+
+model Session {
+  id             String      @id @default(cuid())
+  participantId  String?
+  participant    Participant? @relation(fields: [participantId], references: [id], onDelete: SetNull)
+  startedAt      DateTime    @default(now())
+  endedAt        DateTime?
+  deviceType     String      @default("mobile")
+  networkQuality String      @default("fast")
+  clicks         Int         @default(0)
+  durationSec    Int         @default(0)
+  frequency      Int         @default(1)
+  pagesVisited   String      @default("[]")
+  navPattern     String      @default("unknown")
+
+  events      InteractionEvent[]
+  predictions Prediction[]
+  feedback    Feedback?
+}
+
+model InteractionEvent {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  type      String
+  page      String?
+  target    String?
+  metadata  String?
+  createdAt DateTime @default(now())
+}
+
+model Prediction {
+  id            String   @id @default(cuid())
+  sessionId     String
+  session       Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  classKey      String
+  probabilities String
+  confidence    Float
+  fallback      Boolean  @default(false)
+  explanation   String
+  modelVersion  String   @default("nb-v1")
+  createdAt     DateTime @default(now())
+}
+
+model Feedback {
+  id             String      @id @default(cuid())
+  participantId  String?
+  participant    Participant? @relation(fields: [participantId], references: [id], onDelete: SetNull)
+  sessionId      String?     @unique
+  session        Session?    @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  ease           Int
+  comfort        Int
+  satisfaction   Int
+  trust          Int?
+  intentionToBuy Int?
+  usefulness     Int?
+  comment        String?
+  createdAt      DateTime    @default(now())
+}
+
+model UIClass {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  description String
+  prior       Float
+  uiSpec      String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Rule {
+  id         String   @id @default(cuid())
+  name       String
+  priority   Int      @default(0)
+  conditions String
+  overrides  String
+  rationale  String?
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model DatasetRecord {
+  id        String   @id @default(cuid())
+  source    String   @default("synthetic")
+  features  String
+  label     String
+  rating    Float?
+  createdAt DateTime @default(now())
+}
+
+model ModelVersion {
+  id        String   @id @default(cuid())
+  name      String
+  algorithm String
+  config    String
+  metrics   String
+  artifact  String?
+  createdAt DateTime @default(now())
+}
